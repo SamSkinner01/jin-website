@@ -1,0 +1,52 @@
+# Publishes the site to GitHub Pages on every push to main.
+#
+# One-time setup in the GitHub repository:
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#   Settings → Pages → Custom domain: enter your domain, then tick "Enforce HTTPS"
+# (With Actions-based publishing the custom domain lives in those settings;
+#  a CNAME file in the repository is not used.)
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows a manual re-run from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let an in-progress deployment finish; queue the next one behind it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      # Publish only the site itself (not the README or workflow files).
+      - name: Collect site files
+        run: |
+          mkdir -p _site
+          cp -r index.html css js assets _site/
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
