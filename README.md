@@ -34,7 +34,7 @@ One-time setup:
 5. Once the DNS check passes (this can take up to a day), tick **Enforce HTTPS**.
 6. Recommended: verify the domain under your GitHub account's *Settings → Pages*, so no other repository can claim it.
 
-After the site has a domain, add an `og:image` tag in `<head>` that uses the absolute URL of the headshot, so link previews show the photo. There is a commented placeholder for it.
+The site is served at **https://jinkwon.phd**. The `og:url` and `og:image` tags in `<head>` use that domain so link previews show the photo; update them if the domain changes.
 
 ## Updating content
 
